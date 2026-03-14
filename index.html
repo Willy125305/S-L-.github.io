@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盛利室内设计事务所 | 整容式结构改造·别墅全案</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #0C0C0C;
+  color: #fff;
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* 导航 */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 28px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 999;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+}
+.logo span {
+  color: #D4B185;
+}
+.nav-menu {
+  display: flex;
+  gap: 45px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.nav-menu a {
+  transition: 0.35s;
+  position: relative;
+}
+.nav-menu a:hover {
+  color: #D4B185;
+}
+
+/* 首屏 */
+.hero {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: url(logo-bg.jpg) center center no-repeat;
+  background-size: 100% 100%;
+  background-color: #111;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.85));
+  z-index: 1;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  padding: 0 20px;
+  animation: fadeUp 1.4s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+.hero h1 span {
+  color: #D4B185;
+}
+.hero p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 50px;
+  line-height: 1.8;
+}
+.hero-btn {
+  padding: 16px 48px;
+  border: 1px solid #D4B185;
+  background: #D4B185;
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.35s;
+  display: inline-block;
+}
+.hero-btn:hover {
+  background: transparent;
+  color: #D4B185;
+}
+
+/* 通用 */
+.section {
+  padding: 120px 8%;
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 70px;
+}
+.section-title h2 {
+  font-size: 40px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.section-title h2 span {
+  color: #D4B185;
+}
+.section-title p {
+  color: rgba(255,255,255,0.5);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* 关于 */
+.about {
+  background: #111;
+}
+.about-content {
+  max-width: 920px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 2;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+}
+
+/* 服务 */
+.service {
+  background: #0C0C0C;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+.service-item {
+  background: #151515;
+  padding: 50px 40px;
+  border-left: 3px solid #D4B185;
+  transition: 0.4s;
+}
+.service-item:hover {
+  transform: translateY(-8px);
+  background: #1a1a1a;
+}
+.service-item h3 {
+  font-size: 22px;
+  margin-bottom: 18px;
+  color: #fff;
+}
+.service-item p {
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+
+/* 4个案例 · 点击弹窗 */
+.case {
+  background: #111;
+}
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.case-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.case-item img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: 0.6s;
+}
+.case-item:hover img {
+  transform: scale(1.08);
+}
+.case-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+}
+.case-text h4 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.case-text p {
+  color: #D4B185;
+  font-size: 15px;
+}
+
+/* 弹窗画廊 */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  z-index: 2000;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal.show {
+  display: block;
+}
+.modal-close {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  font-size: 30px;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2001;
+}
+.modal-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 900px;
+  margin: 100px auto 0;
+}
+.modal-gallery img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* 创始人 */
+.founder {
+  background: #0C0C0C;
+  text-align: center;
+}
+.founder-box {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.founder-img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #D4B185;
+  margin-bottom: 40px;
+}
+.founder-text {
+  font-size: 17px;
+  line-height: 2.2;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+}
+.founder-text h3 {
+  font-size: 34px;
+  color: #D4B185;
+  margin-bottom: 20px;
+}
+
+/* 设计师私宅 */
+.private-home {
+  background: #111;
+}
+.private-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.private-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: 0.4s;
+}
+.private-grid img:hover {
+  transform: scale(1.03);
+}
+.private-item1 { grid-column: span 8; grid-row: span 2; }
+.private-item2 { grid-column: span 4; grid-row: span 1; }
+.private-item3 { grid-column: span 4; grid-row: span 1; }
+.private-item4 { grid-column: span 6; grid-row: span 1; }
+.private-item5 { grid-column: span 6; grid-row: span 1; }
+.private-item6 { grid-column: span 4; grid-row: span 1; }
+.private-item7 { grid-column: span 4; grid-row: span 1; }
+.private-item8 { grid-column: span 4; grid-row: span 1; }
+.private-item9 { grid-column: span 7; grid-row: span 1; }
+.private-item10 { grid-column: span 5; grid-row: span 1; }
+
+/* 品牌优势 */
+.advantage {
+  background: #0C0C0C;
+  text-align: center;
+}
+.adv-wrap {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 30px;
+}
+.adv-item {
+  width: 220px;
+}
+.adv-item h4 {
+  font-size: 20px;
+  color: #D4B185;
+  margin-bottom: 10px;
+}
+.adv-item p {
+  color: rgba(255,255,255,0.6);
+  font-size: 15px;
+}
+
+/* 服务承诺 */
+.promise {
+  background: #111;
+  text-align: center;
+  padding: 100px 8%;
+}
+.promise-content {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 2;
+  color: rgba(255,255,255,0.8);
+}
+
+/* 联系 */
+.contact {
+  background: #111;
+  text-align: center;
+  padding: 100px 8%;
+}
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.contact-item p {
+  color: rgba(255,255,255,0.8);
+  font-size: 16px;
+}
+.contact-item strong {
+  color: #D4B185;
+  font-size: 18px;
+}
+
+/* 底部 */
+footer {
+  background: #000;
+  padding: 50px 8%;
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">S<span>&</span>L 盛利设计</div>
+<nav class="nav-menu">
+  <a href="#home">首页</a>
+  <a href="#about">关于</a>
+  <a href="#service">服务</a>
+  <a href="#case">案例</a>
+  <a href="#founder">创始人</a>
+  <a href="#private">私宅</a>
+  <a href="#contact">联系</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <h1><span>整容式结构改造</span> · 别墅全案设计</h1>
+    <p>盛利室内设计事务所｜专注室内·建筑·庭院一体化高端定制，以结构重塑空间，用高级感定义生活。</p>
+    <a href="#contact" class="hero-btn">立即咨询</a>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="section-title">
+    <h2>关于 <span>盛利室内设计</span></h2>
+    <p>不止设计，更是空间与生活的重构者</p>
+  </div>
+  <div class="about-content">
+    <p>盛利室内设计事务所由知名设计师盛利创立，深耕高端私宅、别墅、大宅空间设计十余年。
+    我们以「整容式结构改造」为核心特色，拒绝表面装饰，从结构、动线、采光、尺度上彻底重塑居住体验。
+    提供室内设计、建筑改造、庭院景观一体化全案服务，坚持高级、克制、精致、实用的设计理念，
+    以极致落地能力与细节把控，为追求品质的业主打造经得起时间考验的理想居所。</p>
+  </div>
+</section>
+
+<section class="section service" id="service">
+  <div class="section-title">
+    <h2>核心 <span>服务</span></h2>
+    <p>我们只做真正改变居住品质的深度设计</p>
+  </div>
+  <div class="service-grid">
+    <div class="service-item">
+      <h3>整容式结构改造</h3>
+      <p>拆改墙体、优化梁柱、重新规划空间动线与采光，从根本上改变空间格局与舒适度。</p>
+    </div>
+    <div class="service-item">
+      <h3>别墅全案设计</h3>
+      <p>从方案设计、施工图纸、材料选配、软装搭配到现场监理，一站式完整交付。</p>
+    </div>
+    <div class="service-item">
+      <h3>建筑改造优化</h3>
+      <p>外立面升级、空间扩建、结构合理化，让建筑更符合现代居住与审美需求。</p>
+    </div>
+    <div class="service-item">
+      <h3>庭院景观一体设计</h3>
+      <p>室内外风格统一，庭院功能与美学结合，打造私密、高级、实用的户外空间。</p>
+    </div>
+    <div class="service-item">
+      <h3>高端私宅定制</h3>
+      <p>大平层、复式、豪宅专属设计，强调高级感、收纳系统、生活仪式感与私密性。</p>
+    </div>
+    <div class="service-item">
+      <h3>全案落地监理</h3>
+      <p>设计师全程工地跟进，确保设计效果1:1还原，严控工艺、细节与收口。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section advantage">
+  <div class="section-title">
+    <h2>我们的 <span>优势</span></h2>
+    <p>专注落地 · 细节极致 · 还原真实</p>
+  </div>
+  <div class="adv-wrap">
+    <div class="adv-item">
+      <h4>20+</h4>
+      <p>年设计经验</p>
+    </div>
+    <div class="adv-item">
+      <h4>300+</h4>
+      <p>落地项目</p>
+    </div>
+    <div class="adv-item">
+      <h4>100%</h4>
+      <p>效果还原</p>
+    </div>
+    <div class="adv-item">
+      <h4>全程</h4>
+      <p>一对一服务</p>
+    </div>
+  </div>
+</section>
+
+<section class="section case" id="case">
+  <div class="section-title">
+    <h2>精品 <span>案例</span></h2>
+    <p>每一个作品，都是结构与美学的平衡</p>
+  </div>
+
+  <div class="case-grid">
+    <div class="case-item" onclick="openGallery(1)">
+      <img src="case1-cover.jpg">
+      <div class="case-text">
+        <h4>现代轻奢别墅</h4>
+        <p>结构重构 · 采光优化</p>
+      </div>
+    </div>
+    <div class="case-item" onclick="openGallery(2)">
+      <img src="case2-cover.jpg">
+      <div class="case-text">
+        <h4>极简私宅</h4>
+        <p>空间扩容 · 动线优化</p>
+      </div>
+    </div>
+    <div class="case-item" onclick="openGallery(3)">
+      <img src="case3-cover.jpg">
+      <div class="case-text">
+        <h4>新中式大宅</h4>
+        <p>古意美学 · 现代生活</p>
+      </div>
+    </div>
+    <div class="case-item" onclick="openGallery(4)">
+      <img src="case4-cover.jpg">
+      <div class="case-text">
+        <h4>江景大平层</h4>
+        <p>全景视野 · 高级质感</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 案例弹窗 -->
+<div class="modal" id="gallery1">
+  <button class="modal-close" onclick="closeAll()">&times;</button>
+  <div class="modal-gallery">
+    <img src="case1-1.jpg">
+    <img src="case1-2.jpg">
+    <img src="case1-3.jpg">
+    <img src="case1-4.jpg">
+    <img src="case1-5.jpg">
+  </div>
+</div>
+<div class="modal" id="gallery2">
+  <button class="modal-close" onclick="closeAll()">&times;</button>
+  <div class="modal-gallery">
+    <img src="case2-1.jpg">
+    <img src="case2-2.jpg">
+    <img src="case2-3.jpg">
+    <img src="case2-4.jpg">
+    <img src="case2-5.jpg">
+  </div>
+</div>
+<div class="modal" id="gallery3">
+  <button class="modal-close" onclick="closeAll()">&times;</button>
+  <div class="modal-gallery">
+    <img src="case3-1.jpg">
+    <img src="case3-2.jpg">
+    <img src="case3-3.jpg">
+    <img src="case3-4.jpg">
+    <img src="case3-5.jpg">
+  </div>
+</div>
+<div class="modal" id="gallery4">
+  <button class="modal-close" onclick="closeAll()">&times;</button>
+  <div class="modal-gallery">
+    <img src="case4-1.jpg">
+    <img src="case4-2.jpg">
+    <img src="case4-3.jpg">
+    <img src="case4-4.jpg">
+    <img src="case4-5.jpg">
+  </div>
+</div>
+
+<section class="section founder" id="founder">
+  <div class="section-title">
+    <h2>创始人 / <span>设计总监 盛利</span></h2>
+  </div>
+  <div class="founder-box">
+    <img src="boss.jpg" class="founder-img" alt="盛利">
+    <div class="founder-text">
+      <h3>盛利 · Sheng Li</h3>
+      <p>盛利设计由屡获殊荣的设计师、企业主“后素山房”项目作者盛利创立于2004年。</p>
+      <p>一位狂热的古物爱好者、父亲、丈夫、记录片迷、家庭厨师和土生土長的芜湖人。</p>
+      <p>坚持在南京用多年设计经验和大家分享品质住宅设计的背后。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section private-home" id="private">
+  <div class="section-title">
+    <h2>设计师的家 · <span>后素山房</span></h2>
+    <p>为自己而设计，是所有作品的起点。这里藏着设计师对生活最真实的理解。</p>
+  </div>
+  <div class="private-grid">
+    <div class="private-item1"><img src="home1.jpg"></div>
+    <div class="private-item2"><img src="home2.jpg"></div>
+    <div class="private-item3"><img src="home3.jpg"></div>
+    <div class="private-item4"><img src="home4.jpg"></div>
+    <div class="private-item5"><img src="home5.jpg"></div>
+    <div class="private-item6"><img src="home6.jpg"></div>
+    <div class="private-item7"><img src="home7.jpg"></div>
+    <div class="private-item8"><img src="home8.jpg"></div>
+    <div class="private-item9"><img src="home9.jpg"></div>
+    <div class="private-item10"><img src="home10.jpg"></div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="section-title">
+    <h2>我们的 <span>承诺</span></h2>
+  </div>
+  <div class="promise-content">
+    <p>不做表面装饰，只做深度设计。
+    坚持结构优先、体验优先、落地优先。
+    用二十年经验，为每一位业主打造真正好用、好看、住得舒服的家。
+    让设计回归生活，让家成为最安心的归宿。</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>联系 <span>我们</span></h2>
+    <p>预约设计 · 全案咨询 · 项目合作</p>
+  </div>
+  <div class="contact-info">
+    <div class="contact-item">
+      <p><strong>电话</strong></p>
+      <p>13016974155</p>
+    </div>
+    <div class="contact-item">
+      <p><strong>邮箱</strong></p>
+      <p>343174403@qq.com</p>
+    </div>
+    <div class="contact-item">
+      <p><strong>品牌</strong></p>
+      <p>盛利室内设计事务所 S&L DESIGN</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 盛利室内设计事务所 版权所有｜高端别墅全案设计
+</footer>
+
+<script>
+function openGallery(n) {
+  closeAll();
+  document.getElementById('gallery'+n).classList.add('show');
+}
+function closeAll() {
+  document.querySelectorAll('.modal').forEach(m => m.classList.remove('show'));
+}
+</script>
+
+</body>
+</html>
